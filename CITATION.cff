@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: Polyhedron Coverage
+message: "If you use this software, please cite it using the metadata in this file."
+type: software
+authors:
+  - family-names: Wolf
+    given-names: Nathalia
+year: 2026
+license: MIT
+repository-code: "https://github.com/nathalia-wolf/polyhedron-coverage"
+abstract: "2D and 3D tessellated drone coverage examples with cell-by-cell patrol visualizations."

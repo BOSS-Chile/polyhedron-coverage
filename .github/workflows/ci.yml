@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run tests
+        run: python -m unittest discover
+
+      - name: Run Santiago smoke example
+        run: polyhedron-santiago-2d --targets 20 --drones 2 --no-gif --output-dir /tmp/santiago_smoke
+
+      - name: Run cube smoke example
+        run: polyhedron-cube-3d --divisions 3 3 2 --drones 3 --no-gif --output-dir /tmp/cube_smoke
+
+      - name: Run 3D security smoke example
+        run: polyhedron-security-3d --divisions 2 2 1 --days 4 --rl-episodes 2 --no-gif --output-dir /tmp/security3d_smoke
+
+      - name: Run 3D logistics smoke example
+        run: polyhedron-logistics-3d --targets 2 --divisions 2 2 1 --strategy greedy --max-ticks 120 --no-gif --output-dir /tmp/logistics3d_smoke

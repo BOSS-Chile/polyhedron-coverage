@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyhedron-coverage"
+version = "0.1.0"
+description = "2D and 3D tessellated drone coverage examples with cell-by-cell patrol visualizations."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Nathalia Wolf" }
+]
+keywords = ["coverage", "tessellation", "drones", "hexagonal-grid", "path-planning"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "matplotlib>=3.7",
+  "networkx>=3.0",
+  "numpy>=1.24",
+  "pillow>=9.5",
+  "scipy>=1.10",
+  "shapely>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "openpyxl>=3.1",
+  "pandas>=2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/nathalia-wolf/polyhedron-coverage"
+Issues = "https://github.com/nathalia-wolf/polyhedron-coverage/issues"
+
+[project.scripts]
+polyhedron-coverage-2d = "polyhedron_coverage.cli.coverage_2d:main"
+polyhedron-coverage-3d = "polyhedron_coverage.cli.coverage_3d:main"
+polyhedron-santiago-2d = "polyhedron_coverage.cli.santiago_2d:main"
+polyhedron-cube-3d = "polyhedron_coverage.cli.cube_3d:main"
+polyhedron-security-2d = "polyhedron_coverage.cli.security_2d:main"
+polyhedron-security-3d = "polyhedron_coverage.cli.security_3d:main"
+polyhedron-logistics-2d = "polyhedron_coverage.cli.logistics_2d:main"
+polyhedron-logistics-3d = "polyhedron_coverage.cli.logistics_3d:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["polyhedron_coverage*"]
+
+[tool.setuptools.package-data]
+"polyhedron_coverage.data" = ["*.json"]
