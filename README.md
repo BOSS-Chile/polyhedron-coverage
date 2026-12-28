@@ -226,14 +226,20 @@ MIT. See [LICENSE](LICENSE).
 
 The driver sends the exported comuna centroids to the native two-dimensional allocation sweep and checks that every cell belongs to a group. `allocations.json` records the groups. The returned policy spreads one team uniformly over each group and makes no within-cell or flight-path assumptions.
 
-Use [santiago.py](santiago.py) from this repository root with the shared SDK and locked dependencies from [santiago-security-simulator](https://github.com/BOSS-Chile/santiago-security-simulator). The example assumes both paths are absolute and that `$RUN/inputs` was produced by the simulator's `security export` command.
+Use [santiago.py](santiago.py) from this repository root with the locked dependencies in `team-operaciones-usm-template/santiago_env` and the shared SDK from [santiago-security-simulator](https://github.com/BOSS-Chile/santiago-security-simulator). The example assumes both paths are absolute and that `$RUN/inputs` was produced by the simulator's `security export` command.
 
 ```sh
 SIM=/absolute/path/to/santiago-security-simulator
 RUN=/absolute/path/to/experiment
 APP=$PWD
-PYTHONPATH="$SIM:$APP/src" uv run --project "$SIM" --python 3.12 --locked --group exchange \
+PYTHONPATH="$SIM:$APP/src:$APP/../team-operaciones-usm-template" uv run --project "$APP/../team-operaciones-usm-template/santiago_env" --python 3.12 --locked --group exchange \
   python "$APP/santiago.py" "$RUN/inputs" "$RUN/polyhedron-coverage"
 ```
 
-The driver writes a validated v1 policy to `policy.json` and diagnostics to `method.json`. For the full round trip, run `python -m security.workflow` in the simulator's exchange environment as described in its `docs/workflow.md`.
+The driver writes a validated v1 policy to `policy.json` and diagnostics to `method.json`. See `docs/workflow.md` in the simulator for independent batch execution and evaluation.
+
+### Street patrols
+
+The model chooses each checkpoint in `santiago.py`. The shared `santiago_patrol.py` in the sibling `team-operaciones-usm-template` checkout provides model-side timing, travel features and reservations. Keep both checkouts in the same parent directory for the command above. The Santiago entry point also reads the simulator's verified `patrol-input.json` with 416 OSM checkpoints, estimated 2024 demand and directed road seconds. A native spatial sweep assigns street checkpoints to teams. Within the preferred group, the route favors accessible demand and infrequently visited stops per travel second.
+
+The route heuristic returns the ordered OSM node IDs per team in `itinerary.json` and `policy.json` under `patrol`. Keep evaluation reports out of the optimizer. Import `policy.json` with its `instance.json` in **Patrullas 3D**. **Ruta del modelo** shows the submitted stop sequence and **Simular despachos** evaluates simulated responses separately. See the simulator's `docs/streets.md` for assumptions, playback and limits.
