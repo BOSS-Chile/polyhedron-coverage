@@ -221,3 +221,19 @@ polyhedron-logistics-3d \
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Santiago exchange v1
+
+The driver sends the exported comuna centroids to the native two-dimensional allocation sweep and checks that every cell belongs to a group. `allocations.json` records the groups. The returned policy spreads one team uniformly over each group and makes no within-cell or flight-path assumptions.
+
+Use [santiago.py](santiago.py) from this repository root with the shared SDK and locked dependencies from [santiago-security-simulator](https://github.com/BOSS-Chile/santiago-security-simulator). The example assumes both paths are absolute and that `$RUN/inputs` was produced by the simulator's `security export` command.
+
+```sh
+SIM=/absolute/path/to/santiago-security-simulator
+RUN=/absolute/path/to/experiment
+APP=$PWD
+PYTHONPATH="$SIM:$APP/src" uv run --project "$SIM" --python 3.12 --locked --group exchange \
+  python "$APP/santiago.py" "$RUN/inputs" "$RUN/polyhedron-coverage"
+```
+
+The driver writes a validated v1 policy to `policy.json` and diagnostics to `method.json`. For the full round trip, run `python -m security.workflow` in the simulator's exchange environment as described in its `docs/workflow.md`.
